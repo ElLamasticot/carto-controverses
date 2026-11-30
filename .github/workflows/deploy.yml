@@ -27,9 +27,35 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run build
+      # Le site est publié dans un sous-dossier : ryan3dec.fr/Etudes-des-controverses-sociotechniques/
+      # et la racine ryan3dec.fr redirige vers lui.
+      - name: Préparer le dossier publié
+        env:
+          SUBDIR: Etudes-des-controverses-sociotechniques
+        run: |
+          mkdir -p _site/$SUBDIR
+          cp -r dist/. _site/$SUBDIR/
+          rm -f _site/$SUBDIR/CNAME
+          cp CNAME _site/CNAME
+          cat > _site/index.html <<HTML
+          <!DOCTYPE html>
+          <html lang="fr">
+            <head>
+              <meta charset="utf-8" />
+              <title>Redirection…</title>
+              <meta http-equiv="refresh" content="0; url=/$SUBDIR/" />
+              <link rel="canonical" href="/$SUBDIR/" />
+              <script>location.replace('/$SUBDIR/' + location.hash)</script>
+            </head>
+            <body>
+              <p><a href="/$SUBDIR/">Accéder au site</a></p>
+            </body>
+          </html>
+          HTML
+          cp _site/index.html _site/404.html
       - uses: actions/upload-pages-artifact@v3
         with:
-          path: dist
+          path: _site
 
   deploy:
     needs: build
