@@ -135,7 +135,7 @@ const focusRels = computed(() =>
 )
 const relShown = computed(() => (hoverRel.value != null ? relations[hoverRel.value] : null))
 const nameOf = (id) => acteurs.find((a) => a.id === id)?.short
-const enjeuLabel = (id) => enjeux.find((e) => e.id === id)?.label
+const enjeuLabel = (id) => enjeux.find((e) => e.id === id)?.chip
 
 // animation d'entrée
 const stage = ref(null)
@@ -178,7 +178,7 @@ const wrapLabel = (label) => {
         <Segmented v-model="mode" :options="modes" label="Mode d’affichage" />
         <div class="map-legend">
           <template v-if="mode === 'enjeux'">
-            <span v-for="e in enjeux" :key="e.id"><i class="lg-dot" :style="{ background: e.color }"></i>{{ e.rank }}. {{ e.label }}</span>
+            <span v-for="e in enjeux" :key="e.id"><i class="lg-dot" :style="{ background: e.color }"></i>{{ e.rank }}. {{ e.chip }}</span>
           </template>
           <template v-else>
             <span><i class="lg-line ally"></i>Alliance (+)</span>

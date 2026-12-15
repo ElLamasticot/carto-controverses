@@ -13,7 +13,7 @@ const filters = computed(() => [
   { id: 'all', label: 'Tous les acteurs', count: acteurs.length, color: 'var(--ink)' },
   ...enjeux.map((e) => ({
     id: e.id,
-    label: e.label,
+    label: e.chip,
     count: acteurs.filter((a) => a.enjeux.includes(e.id)).length,
     color: e.color
   }))
@@ -22,7 +22,7 @@ const visible = computed(() =>
   filter.value === 'all' ? acteurs : acteurs.filter((a) => a.enjeux.includes(filter.value))
 )
 const enjeuColor = (id) => enjeux.find((e) => e.id === id)?.color
-const enjeuLabel = (id) => enjeux.find((e) => e.id === id)?.label
+const enjeuLabel = (id) => enjeux.find((e) => e.id === id)?.chip
 const nhForFilter = computed(() => (filter.value === 'all' ? null : nonHumainsParEnjeu[filter.value]))
 
 function glow(e) {
@@ -42,7 +42,7 @@ function flip(id) {
 <template>
   <section id="acteurs" class="section">
     <div class="container">
-      <SectionHead num="III" kicker="Zone abyssopélagique · 4 000 – 6 000 m" title="Les acteurs : fiches, alliances et conflits" depth="3 500 m">
+      <SectionHead num="III" kicker="Zone abyssopélagique · 4 000 – 6 000 m" title="Qui pousse, qui bloque, qui hésite" depth="3 500 m">
         <p>
           Un acteur est un individu ou un groupe concerné et capable d’intervenir sur le problème. Comme le demande la
           consigne, on part des enjeux pour identifier qui intervient sur chacun. Cliquez sur un acteur pour ouvrir sa
@@ -101,7 +101,7 @@ function flip(id) {
           <span class="actor-person">{{ a.person }}</span>
           <span v-if="a.fiche" class="actor-role">{{ a.fiche.identite }}</span>
           <span class="actor-foot">
-            <span v-if="a.influence" class="influence" :title="'Influence : ' + a.influenceLabel">
+            <span v-if="a.influence" class="influence" :title="'Influence : ' + a.influenceLabel">
               <i v-for="n in 3" :key="n" :class="{ on: n <= a.influence }"></i>
               <small>Influence</small>
             </span>
@@ -123,7 +123,7 @@ function flip(id) {
       <!-- Acteurs non humains -->
       <div class="sub">
         <span class="eyebrow" v-reveal>3. Les acteurs non humains</span>
-        <h3 class="sub-title nh-title" v-reveal="80">Ils agissent aussi sur la controverse</h3>
+        <h3 class="sub-title nh-title" v-reveal="80">Une machine, une liste, un chiffre : ce qui pèse sans être humain</h3>
         <p class="lead" v-reveal="120">
           Le cours inclut tout élément matériel ou immatériel qui agit ou influence la situation : objet technique, règle,
           donnée, animal, lieu. Retournez les cartes.

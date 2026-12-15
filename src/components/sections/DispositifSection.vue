@@ -6,6 +6,7 @@ import RichText from '../RichText'
 import CountUp from '../CountUp.vue'
 import Segmented from '../Segmented.vue'
 import Icon from '../Icon.vue'
+import GeoMap from '../GeoMap.vue'
 import { scrollToId } from '../../composables/useDepth'
 
 const ressource = ref('nodules')
@@ -57,7 +58,7 @@ const risingNodules = [0, 1, 2, 3, 4, 5]
 <template>
   <section id="dispositif" class="section">
     <div class="container">
-      <SectionHead num="I" kicker="Zone mésopélagique · 200 – 1 000 m" title="Le dispositif sociotechnique et l’histoire de la controverse" depth="700 m">
+      <SectionHead num="I" kicker="Zone mésopélagique · 200 – 1 000 m" title="Ramasser des métaux à 5 000 m : le dispositif et son histoire" depth="700 m">
         <p>
           Le mot « sociotechnique » impose de décrire la technologie elle-même : avant d’être un débat politique, la
           controverse porte sur des ressources, une machine et ses effets sur le fond de l’océan.
@@ -66,7 +67,7 @@ const risingNodules = [0, 1, 2, 3, 4, 5]
 
       <!-- 1. Ressources -->
       <div class="block">
-        <h3 class="sub-title" v-reveal>1. Les ressources minérales des grands fonds</h3>
+        <h3 class="sub-title" v-reveal>1. Ce qui est convoité : des métaux pour batteries posés sur le fond</h3>
         <div class="res-grid">
           <div class="res-panel card" v-reveal>
             <Segmented v-model="ressource" :options="resOptions" label="Types de ressources" />
@@ -81,22 +82,26 @@ const risingNodules = [0, 1, 2, 3, 4, 5]
               </div>
             </Transition>
           </div>
-          <div class="lieux">
-            <article v-for="(l, i) in dispositif.lieux" :key="l.name" class="lieu card" v-reveal="{ from: 'right', delay: i * 120 }">
-              <span class="lieu-pin"><Icon name="place" :size="20" /></span>
-              <div>
-                <h4>{{ l.name }}</h4>
-                <p class="lieu-where">{{ l.where }}</p>
-                <RichText :text="l.text" class="lieu-text" />
-              </div>
-            </article>
-          </div>
+          <article class="lieu card why" v-reveal="{ from: 'right', delay: 120 }">
+            <span class="lieu-pin"><Icon name="spark" :size="20" /></span>
+            <div>
+              <h4>{{ dispositif.pourquoi.titre }}</h4>
+              <RichText :text="dispositif.pourquoi.texte" class="lieu-text" />
+            </div>
+          </article>
         </div>
+      </div>
+
+      <!-- 2. Carte -->
+      <div class="sub block">
+        <h3 class="sub-title" v-reveal>2. Où ? Une poche de haute mer coincée entre trois ZEE</h3>
+        <RichText :text="dispositif.carteIntro" class="prose techno-intro" v-reveal />
+        <GeoMap v-reveal />
       </div>
 
       <!-- 2. Technologie -->
       <div class="sub block">
-        <h3 class="sub-title" v-reveal>2. La technologie de collecte</h3>
+        <h3 class="sub-title" v-reveal>3. Racler, pomper, trier : la chaîne de collecte</h3>
         <RichText :text="dispositif.techno.intro" class="prose techno-intro" v-reveal />
         <div class="techno" ref="diagram">
           <div class="diagram card" v-reveal="{ from: 'scale' }">
@@ -248,7 +253,7 @@ const risingNodules = [0, 1, 2, 3, 4, 5]
       <!-- 3. Histoire -->
       <div class="sub block">
         <div class="hist-head">
-          <h3 class="sub-title" v-reveal>3. Une histoire en trois temps</h3>
+          <h3 class="sub-title" v-reveal>4. De 1979 à 2026 : du premier sillon à la demande américaine</h3>
           <button class="btn" @click="scrollToId('chronologie')" v-reveal>
             Voir la frise détaillée <Icon name="arrow" :size="16" />
           </button>
@@ -269,7 +274,7 @@ const risingNodules = [0, 1, 2, 3, 4, 5]
           <Icon name="spark" :size="26" />
         </div>
         <div>
-          <span class="eyebrow">4. L’élément déclencheur</span>
+          <span class="eyebrow">5. L’élément déclencheur</span>
           <h3 class="trigger-title">Une demande américaine, instruite sans passer par l’AIFM</h3>
           <div class="prose">
             <RichText v-for="(p, i) in dispositif.declencheur" :key="i" :text="p" />
@@ -333,9 +338,8 @@ const risingNodules = [0, 1, 2, 3, 4, 5]
     transform: translateY(8px) scale(0.9);
   }
 }
-.lieux {
-  display: grid;
-  gap: 20px;
+.why {
+  align-self: start;
 }
 .lieu {
   display: grid;

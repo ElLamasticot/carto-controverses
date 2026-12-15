@@ -74,11 +74,15 @@ function renderTerm(text, seen) {
   if (!entry || seen.has(entry.term)) return text
   seen.add(entry.term)
   const data = { kicker: 'Glossaire', title: entry.term, body: defs[entry.term] }
+  // <span role="button"> plutôt que <button> : un bouton ne peut pas se couper
+  // sur plusieurs lignes, ce qui casse la mise en page des termes longs.
   return h(
-    'button',
+    'span',
     {
-      type: 'button',
+      role: 'button',
+      tabindex: 0,
       class: 'term',
+      onKeydown: (e) => e.key === 'Enter' && showTip(e.currentTarget, data),
       onMouseenter: (e) => showTip(e.currentTarget, data),
       onMouseleave: () => hideTip(),
       onFocus: (e) => showTip(e.currentTarget, data),

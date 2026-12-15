@@ -82,7 +82,7 @@ onMounted(() => {
 <template>
   <section id="chronologie" class="section">
     <div class="container">
-      <SectionHead kicker="Infographie 1 · Frise chronologique" title="De 1979 à aujourd’hui" depth="1 500 m">
+      <SectionHead kicker="Infographie 1 · Frise chronologique" title="47 ans, de la première trace au vœu polynésien" depth="1 500 m">
         <p>
           Quarante-sept ans séparent le premier raclage du fond et la controverse actuelle. Cliquez sur une date,
           utilisez les flèches du clavier ou faites glisser la frise.

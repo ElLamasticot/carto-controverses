@@ -28,7 +28,7 @@ const lensItem = computed(() => cadrages.items[lens.value])
 <template>
   <section id="enjeux" class="section">
     <div class="container">
-      <SectionHead num="II" kicker="Zone bathypélagique · 1 000 – 4 000 m" title="Des enjeux hiérarchisés et disputés" depth="2 400 m">
+      <SectionHead num="II" kicker="Zone bathypélagique · 1 000 – 4 000 m" title="Droit, science, métaux, souveraineté : quatre enjeux classés" depth="2 400 m">
         <RichText :text="enjeuxIntro" />
       </SectionHead>
 
@@ -48,7 +48,7 @@ const lensItem = computed(() => cadrages.items[lens.value])
             <span class="layer-rank">{{ e.rank }}</span>
             <span class="layer-body">
               <span class="layer-label">{{ e.label }}</span>
-              <span class="layer-q">{{ e.question }}</span>
+              <span class="layer-qualif">{{ e.qualif }}</span>
             </span>
           </button>
           <p class="pyramid-note">Du plus important (1) au moins central (4) pour la question « qui décide ? ».</p>
@@ -59,7 +59,7 @@ const lensItem = computed(() => cadrages.items[lens.value])
             <article :key="current.id">
               <div class="detail-top">
                 <span class="detail-rank">Rang {{ current.rank }}</span>
-                <span class="detail-why">{{ current.why }}</span>
+                <span class="detail-why">{{ current.question }} — {{ current.why }}</span>
               </div>
               <h3>{{ current.heading }}</h3>
               <div class="arene">
@@ -84,7 +84,7 @@ const lensItem = computed(() => cadrages.items[lens.value])
       <!-- Cadrages concurrents -->
       <div class="sub">
         <span class="eyebrow" v-reveal>5. Des enjeux redéfinis par les acteurs</span>
-        <h3 class="sub-title cad-title" v-reveal="80">Des cadrages concurrents</h3>
+        <h3 class="sub-title cad-title" v-reveal="80">Un même projet, cinq problèmes différents</h3>
         <div class="cad-intro">
           <RichText :text="cadrages.intro" class="prose" v-reveal="120" />
           <div class="callon-ex card" v-reveal="{ from: 'right', delay: 160 }">
@@ -122,7 +122,7 @@ const lensItem = computed(() => cadrages.items[lens.value])
                 :class="{ lit: lensItem.enjeux.includes(e.id) }"
                 :style="{ '--c': e.color }"
               >
-                {{ e.label }}
+                {{ e.chip }}
               </span>
             </div>
             <Transition name="swap" mode="out-in">
@@ -205,9 +205,11 @@ const lensItem = computed(() => cadrages.items[lens.value])
 .layer-label {
   font-weight: 600;
 }
-.layer-q {
+.layer-qualif {
   font-size: 0.86rem;
-  color: var(--ink-mute);
+  line-height: 1.35;
+  color: var(--ink-soft);
+  margin-top: 2px;
 }
 .pyramid-note {
   font-size: 0.8rem;

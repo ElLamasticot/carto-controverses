@@ -24,7 +24,8 @@ const host = (url) => {
     <div class="container">
       <div class="a-head">
         <span class="eyebrow" v-reveal>Annexe · Le fond</span>
-        <h2 class="a-title" v-reveal="80">Glossaire</h2>
+        <h2 class="a-title" v-reveal="80">Glossaire : nos mots pour ce dossier</h2>
+        <p class="b-note g-note" v-reveal="120">Définitions rédigées par le groupe, appliquées à la controverse des grands fonds polynésiens.</p>
       </div>
 
       <label class="search" v-reveal>

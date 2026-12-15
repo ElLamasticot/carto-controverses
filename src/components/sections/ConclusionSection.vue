@@ -18,7 +18,7 @@ const field = Array.from({ length: 64 }, (_, i) => {
   <section id="conclusion" class="section conclusion">
     <div class="container">
       <span class="eyebrow" v-reveal>Conclusion · Plaine abyssale</span>
-      <h2 class="c-title" v-reveal="80">Une controverse qui reste ouverte</h2>
+      <h2 class="c-title" v-reveal="80">Rien n’est tranché : une demande en cours, des compétences disputées</h2>
       <div class="c-text">
         <RichText v-for="(p, i) in conclusion.paragraphs" :key="i" :text="p" v-reveal="160 + i * 100" />
       </div>
@@ -51,7 +51,7 @@ const field = Array.from({ length: 64 }, (_, i) => {
 .c-title {
   font-size: clamp(2.4rem, 5.4vw, 4.2rem);
   margin: 18px 0 30px;
-  max-width: 16ch;
+  max-width: 22ch;
 }
 .c-text {
   max-width: 70ch;

@@ -57,7 +57,7 @@ const activeQ = ref(0)
       </div>
 
       <div class="sub">
-        <h3 class="sub-title" v-reveal>Trois conceptions du commun s’affrontent</h3>
+        <h3 class="sub-title" v-reveal>Patrimoine, souveraineté, écologie : trois façons de dire « commun »</h3>
         <div class="conceptions">
           <article
             v-for="(c, i) in intro.conceptions"

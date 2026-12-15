@@ -1,18 +1,23 @@
+// Glossaire : nos définitions, rédigées pour ce dossier (pas des définitions de dictionnaire).
 export const glossaire = [
-  { term: 'Acteur non humain', def: 'Élément matériel ou immatériel qui agit ou influence une situation : objet, machine, règle, donnée, animal, lieu.' },
-  { term: 'AIFM', def: 'Autorité internationale des fonds marins, créée par la Convention de 1982 pour gérer la Zone.' },
-  { term: 'Aire marine protégée', def: 'Espace maritime où certaines activités sont limitées pour protéger la biodiversité.' },
-  { term: 'Arène', def: 'Lieu où les acteurs d’une controverse débattent, s’allient et s’opposent.' },
-  { term: 'Cadrage', def: 'Manière dont un acteur définit le problème et les enjeux d’une controverse.' },
-  { term: 'CNUDM', def: 'Convention des Nations unies sur le droit de la mer (1982).' },
-  { term: 'Haute mer', def: 'Espace maritime au-delà des zones économiques exclusives des États.' },
-  { term: 'Matières premières stratégiques', def: 'Ressources dont la gestion reste à l’État en Polynésie, selon une liste fixée par l’État.' },
-  { term: 'Moratoire', def: 'Suspension temporaire d’une activité, en attendant plus de connaissances.' },
-  { term: 'NOAA', def: 'Agence américaine pour l’océan et l’atmosphère, qui délivre les licences selon le droit des États-Unis.' },
-  { term: 'Nodules polymétalliques', def: 'Concrétions minérales posées sur les fonds abyssaux, riches en manganèse, nickel, cuivre et cobalt.' },
-  { term: 'Patrimoine commun de l’humanité', def: 'Statut juridique de la Zone : ses ressources appartiennent à l’humanité tout entière.' },
-  { term: 'Zone', def: 'Fonds marins situés au-delà des juridictions nationales.' },
-  { term: 'ZEE', def: 'Zone économique exclusive : espace jusqu’à 200 milles marins des côtes, où l’État côtier exploite les ressources.' }
+  { term: 'Acteur non humain', def: 'Ce qui pèse sur le débat sans être une personne : le collecteur qui racle le fond, la liste des matières stratégiques, le chiffre de −37 %, les tortues migratrices.' },
+  { term: 'AIFM', def: 'L’autorité de l’ONU, basée à Kingston, censée autoriser toute exploitation des fonds internationaux. Dans notre dossier, elle est contournée : la demande d’ADSM ne passe pas par elle.' },
+  { term: 'Arène', def: 'Les lieux concrets où la controverse se joue : la consultation de la NOAA, l’assemblée de la Polynésie, les sessions de l’AIFM, les revues scientifiques.' },
+  { term: 'Cadrage', def: 'La façon dont chaque acteur résume le problème pour qu’il serve sa position : « menace écologique » pour Papeete, « souveraineté » pour Oscar Temaru, « métaux critiques » pour Washington.' },
+  { term: 'CNUDM', def: 'La Convention de Montego Bay (1982), le « droit de la mer ». Les États-Unis ne l’ont pas ratifiée, ce qui leur permet de délivrer leurs propres licences.' },
+  { term: 'Collecteur', def: 'L’engin qui roule sur le fond et aspire la couche de sédiments avec les nodules. C’est lui qui laisse les sillons et soulève le panache mesurés par les scientifiques.' },
+  { term: 'Haute mer', def: 'L’espace hors de toute ZEE, où aucun État n’est souverain. Le bassin de South Penrhyn en fait partie : la Polynésie ne peut donc pas y interdire le projet seule.' },
+  { term: 'Licence d’exploration', def: 'Ce que demande ADSM : le droit de prospecter et d’étudier une zone. Ce n’est pas encore un permis d’exploitation, mais l’entreprise dit viser à terme la récupération commerciale des nodules.' },
+  { term: 'Matières premières stratégiques', def: 'Les ressources que l’État garde sous son contrôle en Polynésie malgré l’autonomie. Paris peut modifier la liste seul : c’est elle qui trace la frontière entre ce que décide l’État et ce que décide Papeete.' },
+  { term: 'Moratoire', def: 'La pause votée par l’assemblée de la Polynésie en décembre 2022 (45 voix contre 11) : pas d’exploitation des grands fonds de sa ZEE tant que les connaissances manquent. Il ne couvre pas la haute mer voisine.' },
+  { term: 'NOAA', def: 'L’agence américaine de l’océan qui instruit la demande d’ADSM avec une loi des États-Unis de 1980, alors que la zone visée est en haute mer.' },
+  { term: 'Nodules polymétalliques', def: 'Les « galets » sombres posés sur les plaines abyssales, riches en manganèse, nickel, cuivre et cobalt : l’objet que tout le monde convoite, et peut-être une source d’oxygène pour le fond.' },
+  { term: 'Oxygène noir', def: 'L’hypothèse, publiée en 2024 et contestée, selon laquelle les nodules produiraient de l’oxygène au fond de l’océan. Si elle se confirme, on ne retirerait pas seulement des cailloux.' },
+  { term: 'Panache de sédiments', def: 'Le nuage de vase soulevé par le collecteur et rejeté par le navire. Son étendue et sa durée sont au cœur du débat scientifique.' },
+  { term: 'Patrimoine commun de l’humanité', def: 'Le statut que la Convention de 1982 donne aux fonds hors ZEE (« la Zone ») : leurs ressources appartiennent à tous et doivent être gérées par l’AIFM. C’est le « bien commun » le plus officiel de notre dossier.' },
+  { term: 'Tainui Atea', def: 'Le réseau polynésien d’aires marines protégées. Une de ses réserves intégrales borde la zone visée par ADSM : c’est l’un des arguments du gouvernement polynésien.' },
+  { term: 'Territoire non autonome', def: 'Le statut onusien de la Polynésie (liste des territoires à décoloniser). Une partie des élus s’en sert pour lier les fonds marins à la souveraineté.' },
+  { term: 'ZEE', def: 'La bande de 200 milles nautiques autour des îles, où l’État riverain décide seul de l’exploitation. La zone visée par ADSM est justement en dehors des ZEE polynésienne, cookienne et kiribatienne.' }
 ]
 
 // Termes repérés automatiquement dans le texte (soulignés, avec info-bulle).
@@ -20,13 +25,18 @@ export const termPatterns = [
   { re: 'AIFM', term: 'AIFM' },
   { re: 'NOAA', term: 'NOAA' },
   { re: 'ZEE', term: 'ZEE' },
-  { re: 'CNUDM', term: 'CNUDM' },
+  { re: 'CNUDM|Convention des Nations unies sur le droit de la mer', term: 'CNUDM' },
   { re: '[Mm]oratoires?', term: 'Moratoire' },
   { re: 'haute mer', term: 'Haute mer' },
   { re: '[Nn]odules polymétalliques', term: 'Nodules polymétalliques' },
   { re: '[Pp]atrimoine commun de l’humanité', term: 'Patrimoine commun de l’humanité' },
   { re: '« matières premières stratégiques »|matières premières stratégiques', term: 'Matières premières stratégiques' },
-  { re: 'aires marines protégées|aire marine protégée', term: 'Aire marine protégée' },
+  { re: 'Tainui Atea', term: 'Tainui Atea' },
+  { re: 'territoires non autonomes', term: 'Territoire non autonome' },
+  { re: 'licences? d’exploration', term: 'Licence d’exploration' },
+  { re: 'oxygène noir', term: 'Oxygène noir' },
+  { re: 'panaches? de sédiments', term: 'Panache de sédiments' },
+  { re: '[Vv]éhicule collecteur|collecteur', term: 'Collecteur' },
   { re: 'cadrages?', term: 'Cadrage' },
   { re: 'arènes?', term: 'Arène' }
 ]

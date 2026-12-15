@@ -68,9 +68,9 @@ export const intro = {
     }
   ],
   plan: [
-    { n: 'I', text: 'Le dispositif technique et l’histoire de la controverse', target: 'dispositif' },
-    { n: 'II', text: 'Ses enjeux et la manière dont les acteurs les définissent', target: 'enjeux' },
-    { n: 'III', text: 'Les acteurs, leurs intérêts, leurs ressources et leurs relations', target: 'acteurs' }
+    { n: 'I', text: 'Des nodules, une machine, une demande : le dispositif et son histoire', target: 'dispositif' },
+    { n: 'II', text: 'Droit, science, métaux, souveraineté : les enjeux et leurs cadrages', target: 'enjeux' },
+    { n: 'III', text: 'Qui pousse, qui bloque, qui hésite : les acteurs et leurs alliances', target: 'acteurs' }
   ]
 }
 
@@ -98,18 +98,13 @@ export const dispositif = {
       metals: []
     }
   ],
-  lieux: [
-    {
-      name: 'Zone de Clarion-Clipperton',
-      where: 'Entre Hawaï et le Mexique',
-      text: 'Environ 6 millions de km² : elle concentre l’essentiel des efforts de l’industrie (Stewart et al., 2025).'
-    },
-    {
-      name: 'Bassin de South Penrhyn',
-      where: 'Entre les îles Cook, Kiribati et la Polynésie française',
-      text: 'Au cœur de notre sujet : une zone de haute mer visée par une demande américaine (NOAA, 2026).'
-    }
-  ],
+  pourquoi: {
+    titre: 'Pourquoi les veut-on ?',
+    texte:
+      'Manganèse, nickel, cuivre, cobalt : des métaux utilisés pour les batteries et l’industrie, jugés critiques pour la transition énergétique (Congressional Research Service, 2026). Leur exploitation n’a encore jamais commencé à l’échelle commerciale.'
+  },
+  carteIntro:
+    'La zone visée par la demande américaine n’appartient à personne : c’est de la haute mer, entourée par les zones économiques exclusives des îles Cook, de Kiribati et de la Polynésie française. Plus au nord, entre Hawaï et le Mexique, la zone de Clarion-Clipperton concentre l’essentiel des projets miniers. Cliquez sur un lieu.',
   techno: {
     intro:
       'Le dispositif envisagé comporte trois éléments. Le minerai est remonté par pompage dans la colonne montante (Sarradin et al., 2017).',
@@ -154,19 +149,19 @@ export const dispositif = {
     {
       id: 'essais',
       period: 'Années 1970',
-      title: 'Les premiers essais',
+      title: 'Des sillons encore visibles 44 ans après',
       text: 'Des tests de collecte ont eu lieu dès la fin des années 1970. Un site raclé en 1979 a été réétudié en 2023 : quarante-quatre ans plus tard, la biodiversité y reste plus faible que dans les zones voisines intactes. L’étude nuance toutefois ce constat : les panaches de sédiments ont eu des effets durables limités, et certains petits animaux mobiles recolonisent les traces (Jones et al., 2025).'
     },
     {
       id: 'droit',
-      period: '1982 – 1994',
-      title: 'La construction d’un cadre juridique',
+      period: '1980 – 1994',
+      title: 'Les fonds deviennent « patrimoine commun », sauf pour Washington',
       text: 'La Convention des Nations unies sur le droit de la mer (1982) fait des fonds situés au-delà des juridictions nationales, appelés « la Zone », un patrimoine commun de l’humanité. L’accord de 1994 confie leur gestion à l’Autorité internationale des fonds marins (AIFM), basée à Kingston. En parallèle, les États-Unis, qui n’ont pas ratifié la Convention, disposent depuis 1980 de leur propre loi, appliquée par la NOAA (Congressional Research Service, 2026).'
     },
     {
       id: 'acceleration',
       period: '2022 – 2026',
-      title: 'L’accélération',
+      title: 'Moratoire polynésien contre accélération américaine',
       text: 'En décembre 2022, l’assemblée de la Polynésie française adopte un moratoire sur l’exploitation de ses grands fonds, par 45 voix contre 11 (Outremers 360, 2022). En avril 2025, un décret présidentiel américain vise à accélérer l’exploitation des minerais sous-marins (Congressional Research Service, 2026). En 2026, l’entreprise American Deep Sea Minerals dépose auprès de la NOAA une demande portant sur environ 100 000 km² du bassin de South Penrhyn (NOAA, 2026). Une seconde entreprise, American Ocean Minerals Corporation, dépose une demande comparable pour les eaux internationales de la même région (Alberts, 2026).'
     }
   ],
@@ -179,9 +174,9 @@ export const dispositif = {
 
 // Frise chronologique (infographie 1)
 export const eras = [
-  { id: 'essais', label: 'Premiers essais', color: 'var(--c-sci)' },
-  { id: 'droit', label: 'Cadre juridique', color: 'var(--c-jur)' },
-  { id: 'acceleration', label: 'Accélération', color: 'var(--c-eco)' }
+  { id: 'essais', label: 'Les premiers sillons', color: 'var(--c-sci)' },
+  { id: 'droit', label: 'Le droit de la mer s’installe', color: 'var(--c-jur)' },
+  { id: 'acceleration', label: 'La course s’accélère', color: 'var(--c-eco)' }
 ]
 
 export const timeline = [
@@ -285,6 +280,8 @@ export const enjeuxIntro =
 export const enjeux = [
   {
     id: 'juridique',
+    qualif: 'Deux droits pour un même fond : CNUDM contre loi américaine, Paris contre Papeete',
+    chip: 'Juridique : qui a compétence',
     rank: 1,
     label: 'Juridique',
     question: 'Qui est compétent ?',
@@ -299,6 +296,8 @@ export const enjeux = [
   },
   {
     id: 'scientifique',
+    qualif: 'Des écosystèmes mal connus, des dégâts déjà mesurés',
+    chip: 'Scientifique : impacts incertains',
     rank: 2,
     label: 'Scientifique et écologique',
     question: 'Que sait-on des impacts ?',
@@ -318,6 +317,8 @@ export const enjeux = [
   },
   {
     id: 'economique',
+    qualif: 'La course aux métaux critiques entre puissances',
+    chip: 'Économique : métaux critiques',
     rank: 3,
     label: 'Économique et géopolitique',
     question: 'Pourquoi le projet existe-t-il ?',
@@ -332,6 +333,8 @@ export const enjeux = [
   },
   {
     id: 'politique',
+    qualif: 'Souveraineté polynésienne et lien culturel à l’océan',
+    chip: 'Politique : souveraineté',
     rank: 4,
     label: 'Politique et culturel',
     question: 'Qui parle pour la Polynésie ?',

@@ -67,7 +67,7 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onKey))
                 <p class="d-person">{{ actor.person }}</p>
                 <div class="d-tags">
                   <span v-for="e in actor.enjeux" :key="e" class="d-tag" :style="{ '--c': enjeuOf(e).color }">
-                    <span class="dot"></span>{{ enjeuOf(e).label }}
+                    <span class="dot"></span>{{ enjeuOf(e).chip }}
                   </span>
                 </div>
                 <div v-if="actor.sign" class="d-metrics">
